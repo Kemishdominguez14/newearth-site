@@ -358,6 +358,7 @@
   .payment-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 10px; }
   .qr-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(200,169,126,0.15); padding: 22px; text-align: center; margin-bottom: 20px; }
   .qr-placeholder { font-size: 4.5rem; line-height: 1; margin-bottom: 8px; }
+  .venmo-handle { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--kraft); margin-bottom: 8px; letter-spacing: 0.02em; }
   .qr-note { font-size: 0.75rem; color: var(--text-dim); }
   .contact-btns { display: flex; gap: 10px; }
   .contact-btn {
@@ -541,10 +542,10 @@
       <div class="price-amount" id="modal-price">$6</div>
       <div class="price-note" data-en="Prices in USD · Free shipping on orders over $30" data-es="Precios en USD · Envío gratis en pedidos mayores a $30">Prices in USD · Free shipping on orders over $30</div>
     </div>
-    <span class="payment-label" data-en="Pay via Venmo / Zelle" data-es="Paga por Venmo / Zelle">Pay via Venmo / Zelle</span>
+    <span class="payment-label" data-en="Pay via Venmo" data-es="Pagar con Venmo">Pay via Venmo</span>
     <div class="qr-box">
-      <div class="qr-placeholder">📱</div>
-      <p class="qr-note" data-en="Scan QR to pay · Replace with your real QR image" data-es="Escanea el QR para pagar · Reemplaza con tu imagen QR real">Scan QR to pay · Replace with your real QR image</p>
+      <div class="venmo-handle">@eliascabrera</div>
+      <p class="qr-note" data-en="Send your payment to @eliascabrera on Venmo, then send us your order below." data-es="Enviá tu pago a @eliascabrera en Venmo, y después mandanos tu pedido abajo.">Send your payment to @eliascabrera on Venmo, then send us your order below.</p>
     </div>
     <span class="payment-label" data-en="Then send your order" data-es="Luego envía tu pedido">Then send your order</span>
     <div class="contact-btns">
@@ -646,8 +647,8 @@ function updateEmailLink() {
   const price = currentProduct.prices[currentSize];
   const sub = encodeURIComponent('New Order - NewEarth Yerba Mate');
   const body = lang.current === 'es'
-    ? encodeURIComponent('¡Hola! Me gustaría ordenar:\n\nSabor: ' + flavorName + '\nTamaño: ' + sizeLabel + '\nPrecio: $' + price + ' USD\n\nMi dirección: ')
-    : encodeURIComponent('Hi! I\'d like to order:\n\nFlavor: ' + flavorName + '\nSize: ' + sizeLabel + '\nPrice: $' + price + ' USD\n\nMy address: ');
+    ? encodeURIComponent('¡Hola! Me gustaría ordenar:\n\nSabor: ' + flavorName + '\nTamaño: ' + sizeLabel + '\nPrecio: $' + price + ' USD\n(El precio final se confirma al recibir el pago.)\n\nMi dirección: ')
+    : encodeURIComponent('Hi! I\'d like to order:\n\nFlavor: ' + flavorName + '\nSize: ' + sizeLabel + '\nPrice: $' + price + ' USD\n(Final price confirmed when payment is received.)\n\nMy address: ');
   document.getElementById('email-btn').href = 'mailto:newearthymate@gmail.com?subject=' + sub + '&body=' + body;
 }
 
