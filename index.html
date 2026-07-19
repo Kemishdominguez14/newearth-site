@@ -387,6 +387,88 @@
   .about-subtitle { font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--kraft); margin-bottom: 22px; }
   .about-text { font-size: 0.9rem; color: var(--text-dim); line-height: 1.8; font-style: italic; }
 
+  /* CART & QUANTITY */
+  .nav-cart-btn {
+    position: relative; background: none; border: 1.5px solid var(--kraft);
+    color: var(--kraft); padding: 6px 12px; cursor: pointer;
+    font-size: 0.95rem; line-height: 1; transition: all 0.22s;
+  }
+  .nav-cart-btn:hover { background: var(--kraft); color: var(--dark); }
+  .cart-badge {
+    position: absolute; top: -8px; right: -8px; background: var(--gold);
+    color: var(--dark); font-size: 0.62rem; min-width: 18px; height: 18px;
+    border-radius: 9px; display: flex; align-items: center; justify-content: center;
+    padding: 0 5px; font-weight: 500;
+  }
+  .cart-badge.hidden { display: none; }
+
+  .qty-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+  .qty-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+  .qty-selector { display: flex; align-items: center; border: 1.5px solid rgba(200,169,126,0.25); }
+  .qty-btn {
+    background: transparent; border: none; color: var(--kraft);
+    width: 40px; height: 40px; font-size: 1.2rem; cursor: pointer; transition: all 0.2s;
+    font-family: 'Jost', sans-serif;
+  }
+  .qty-btn:hover { background: rgba(200,169,126,0.12); }
+  .qty-value { min-width: 44px; text-align: center; color: var(--cream); font-size: 1rem; }
+  .add-cart-btn, .checkout-btn {
+    width: 100%; padding: 15px; background: var(--kraft); color: var(--dark);
+    border: none; cursor: pointer; font-family: 'Jost', sans-serif;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; transition: all 0.22s;
+  }
+  .add-cart-btn:hover, .checkout-btn:hover { background: var(--cream); }
+  .checkout-btn { margin-top: 20px; }
+  .cart-added-msg { text-align: center; color: var(--sage); font-size: 0.8rem; margin-top: 12px; letter-spacing: 0.05em; }
+
+  /* CART LINES */
+  .cart-empty { text-align: center; color: var(--text-dim); padding: 30px 0; font-style: italic; }
+  .cart-line { display: flex; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid rgba(200,169,126,0.15); }
+  .cart-line-icon { font-size: 1.6rem; }
+  .cart-line-info { flex: 1; min-width: 0; }
+  .cart-line-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--cream); }
+  .cart-line-sub { font-size: 0.72rem; color: var(--text-dim); letter-spacing: 0.05em; margin-top: 2px; }
+  .cart-line-controls { display: flex; align-items: center; gap: 12px; }
+  .cart-qty { display: flex; align-items: center; border: 1px solid rgba(200,169,126,0.25); }
+  .cart-qty button {
+    background: transparent; border: none; color: var(--kraft);
+    width: 28px; height: 28px; cursor: pointer; font-size: 1rem; font-family: 'Jost', sans-serif;
+  }
+  .cart-qty button:hover { background: rgba(200,169,126,0.12); }
+  .cart-qty span { min-width: 28px; text-align: center; color: var(--cream); font-size: 0.85rem; }
+  .cart-line-price { min-width: 52px; text-align: right; color: var(--kraft); font-size: 0.95rem; }
+  .cart-remove { background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 0.9rem; transition: color 0.2s; }
+  .cart-remove:hover { color: #d9926a; }
+
+  /* CART SUMMARY */
+  .cart-ship-note { font-size: 0.72rem; color: var(--sage); text-align: center; margin: 16px 0 4px; font-style: italic; }
+  .cart-summary { margin-top: 14px; }
+  .cart-summary-row { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 8px; }
+  .cart-summary-total {
+    display: flex; justify-content: space-between; font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--kraft); margin-top: 12px; padding-top: 14px;
+    border-top: 1px solid rgba(200,169,126,0.2);
+  }
+
+  /* CHECKOUT */
+  .checkout-total-box { text-align: center; padding: 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(200,169,126,0.15); margin-bottom: 22px; }
+  .checkout-total-box .ct-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); display: block; margin-bottom: 6px; }
+  .checkout-total-box .ct-amount { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--kraft); }
+  .checkout-steps { list-style: none; margin: 4px 0 22px; }
+  .checkout-step { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+  .checkout-step-num {
+    flex-shrink: 0; width: 26px; height: 26px; border: 1.5px solid var(--kraft);
+    color: var(--kraft); border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 0.8rem;
+  }
+  .checkout-step-text { font-size: 0.85rem; color: var(--text); line-height: 1.6; }
+  .back-link {
+    background: none; border: none; color: var(--text-dim); cursor: pointer;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-top: 18px; transition: color 0.2s; font-family: 'Jost', sans-serif; display: block;
+  }
+  .back-link:hover { color: var(--kraft); }
+
   /* RESPONSIVE */
   @media (max-width: 700px) {
     nav { padding: 12px 16px; }
@@ -400,6 +482,9 @@
     .modal, .about-modal { padding: 30px 20px; }
     .contact-btns { flex-direction: column; }
     .size-tabs { flex-wrap: wrap; }
+    .cart-line { flex-wrap: wrap; }
+    .cart-line-controls { width: 100%; justify-content: space-between; }
+    .nav-cart-btn { padding: 6px 10px; }
   }
 </style>
 </head>
@@ -414,6 +499,7 @@
     <a class="nav-ig" href="https://instagram.com/newearth_yerbamate" target="_blank">@newearth_yerbamate</a>
     <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
     <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
+    <button class="nav-cart-btn" onclick="openCart()" aria-label="Cart">🛒<span class="cart-badge hidden" id="cart-badge">0</span></button>
   </div>
 </nav>
 
@@ -542,16 +628,16 @@
       <div class="price-amount" id="modal-price">$6</div>
       <div class="price-note" data-en="Prices in USD · Free shipping on orders over $30" data-es="Precios en USD · Envío gratis en pedidos mayores a $30">Prices in USD · Free shipping on orders over $30</div>
     </div>
-    <span class="payment-label" data-en="Pay via Venmo" data-es="Pagar con Venmo">Pay via Venmo</span>
-    <div class="qr-box">
-      <div class="venmo-handle">@eliascabrera</div>
-      <p class="qr-note" data-en="Send your payment to @eliascabrera on Venmo, then send us your order below." data-es="Enviá tu pago a @eliascabrera en Venmo, y después mandanos tu pedido abajo.">Send your payment to @eliascabrera on Venmo, then send us your order below.</p>
+    <div class="qty-row">
+      <span class="qty-label" data-en="Quantity" data-es="Cantidad">Quantity</span>
+      <div class="qty-selector">
+        <button class="qty-btn" onclick="changeQty(-1)" aria-label="Decrease quantity">−</button>
+        <span class="qty-value" id="modal-qty">1</span>
+        <button class="qty-btn" onclick="changeQty(1)" aria-label="Increase quantity">+</button>
+      </div>
     </div>
-    <span class="payment-label" data-en="Then send your order" data-es="Luego envía tu pedido">Then send your order</span>
-    <div class="contact-btns">
-      <a class="contact-btn btn-ig" href="https://instagram.com/newearth_yerbamate" target="_blank">📸 Instagram DM</a>
-      <a class="contact-btn btn-email" id="email-btn" href="#">✉ <span data-en="Email Us" data-es="Escríbenos">Email Us</span></a>
-    </div>
+    <button class="add-cart-btn" onclick="addToCart()" data-en="Add to Cart" data-es="Agregar al Carrito">Add to Cart</button>
+    <p class="cart-added-msg" id="cart-added-msg" data-en="✓ Added to cart — keep shopping or view your cart" data-es="✓ Agregado al carrito — seguí comprando o mirá tu carrito" style="display:none;">✓ Added to cart — keep shopping or view your cart</p>
   </div>
 </div>
 
@@ -564,6 +650,51 @@
     <h2 class="about-title" data-en="About Us" data-es="Nosotros">About Us</h2>
     <p class="about-subtitle" data-en="NewEarth Yerba Mate Culture" data-es="NewEarth Cultura de Yerba Mate">NewEarth Yerba Mate Culture</p>
     <p class="about-text" data-en="I'm Elias. I grew up in Buenos Aires, Argentina, drinking mate — and for me it has always been about more than its properties or its health benefits.<br><br>Drinking mate is an excuse to gather. You share it with family and friends to be present with the people you love. It's also how you meet people: anywhere you go, if you see someone with a mate and you start talking, they'll offer you some — and that's the beginning of a great conversation, sometimes even a friendship.<br><br>And when you go off on your own to clear your mind, and you drink mate alone for the first time, you can look back and see how much you've grown. That's when you realize this isn't just a tea. It's a companion for life." data-es="Soy Elias. Crecí en Buenos Aires, Argentina, tomando mate — y para mí siempre fue mucho más que sus propiedades o sus beneficios.<br><br>Tomar mate es una excusa para juntarse. Lo compartís con la familia y los amigos para estar presente con la gente que querés. También es la forma de conocer gente: en cualquier lugar donde estés, si ves a alguien con un mate y empezás a hablar, te van a convidar — y ahí empieza una gran charla, a veces hasta una amistad.<br><br>Y cuando te vas solo a despejar la mente, y tomás mate solo por primera vez, podés mirar atrás y ver cuánto creciste. Ahí te das cuenta de que esto no es sólo un té. Es un compañero de vida.">I'm Elias. I grew up in Buenos Aires, Argentina, drinking mate — and for me it has always been about more than its properties or its health benefits.<br><br>Drinking mate is an excuse to gather. You share it with family and friends to be present with the people you love. It's also how you meet people: anywhere you go, if you see someone with a mate and you start talking, they'll offer you some — and that's the beginning of a great conversation, sometimes even a friendship.<br><br>And when you go off on your own to clear your mind, and you drink mate alone for the first time, you can look back and see how much you've grown. That's when you realize this isn't just a tea. It's a companion for life.</p>
+  </div>
+</div>
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cart-overlay" onclick="closeCart(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeCartBtn()">✕</button>
+    <span class="modal-icon">🛒</span>
+    <h2 class="modal-title" data-en="Your Cart" data-es="Tu Carrito">Your Cart</h2>
+    <div id="cart-items"></div>
+    <div id="cart-summary-wrap"></div>
+    <div id="cart-actions"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkout-overlay" onclick="closeCheckout(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeCheckoutBtn()">✕</button>
+    <span class="modal-icon">🌿</span>
+    <h2 class="modal-title" data-en="Complete Your Order" data-es="Completa tu Pedido">Complete Your Order</h2>
+    <div class="checkout-total-box">
+      <span class="ct-label" data-en="Amount to Pay" data-es="Monto a Pagar">Amount to Pay</span>
+      <div class="ct-amount" id="checkout-total">$0</div>
+    </div>
+    <span class="payment-label" data-en="Pay via Venmo" data-es="Pagar con Venmo">Pay via Venmo</span>
+    <div class="qr-box">
+      <div class="venmo-handle">@eliascabrera</div>
+    </div>
+    <ol class="checkout-steps">
+      <li class="checkout-step">
+        <span class="checkout-step-num">1</span>
+        <span class="checkout-step-text" data-en="Send your payment via Venmo to @eliascabrera for the amount above." data-es="Enviá tu pago por Venmo a @eliascabrera por el monto de arriba.">Send your payment via Venmo to @eliascabrera for the amount above.</span>
+      </li>
+      <li class="checkout-step">
+        <span class="checkout-step-num">2</span>
+        <span class="checkout-step-text" data-en="Then send us your order below (Instagram or Email) along with a screenshot or confirmation of your payment. We'll confirm and ship once payment is received." data-es="Después mandanos tu pedido abajo (Instagram o Email) junto con una captura o confirmación de tu pago. Confirmamos y enviamos una vez recibido el pago.">Then send us your order below (Instagram or Email) along with a screenshot or confirmation of your payment. We'll confirm and ship once payment is received.</span>
+      </li>
+    </ol>
+    <span class="payment-label" data-en="Send your order" data-es="Envía tu pedido">Send your order</span>
+    <div class="contact-btns">
+      <a class="contact-btn btn-ig" id="checkout-ig-btn" href="https://instagram.com/newearth_yerbamate" onclick="return sendInstagram()">📸 Instagram DM</a>
+      <a class="contact-btn btn-email" id="checkout-email-btn" href="#">✉ <span data-en="Email Order" data-es="Enviar por Email">Email Order</span></a>
+    </div>
+    <button class="back-link" onclick="backToCart()" data-en="← Back to cart" data-es="← Volver al carrito">← Back to cart</button>
   </div>
 </div>
 
@@ -604,6 +735,7 @@ const products = [
 
 let currentProduct = null;
 let currentSize = 'small';
+let currentQty = 1;
 
 function renderProducts() {
   const grid = document.getElementById('products-grid');
@@ -627,7 +759,9 @@ function openModal(id) {
   document.getElementById('modal-name').textContent = currentProduct[l].name;
   document.getElementById('modal-desc').textContent = currentProduct[l].desc;
   document.getElementById('modal-price').textContent = '$' + currentProduct.prices.small;
-  updateEmailLink();
+  currentQty = 1;
+  document.getElementById('modal-qty').textContent = '1';
+  document.getElementById('cart-added-msg').style.display = 'none';
   document.querySelectorAll('.size-tab').forEach((t,i) => t.classList.toggle('active', i===0));
   document.getElementById('modal-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -638,18 +772,179 @@ function selectSize(size) {
   currentSize = size;
   document.getElementById('modal-price').textContent = '$' + currentProduct.prices[size];
   document.querySelectorAll('.size-tab').forEach((t,i) => t.classList.toggle('active', ['small','medium','large'][i]===size));
-  updateEmailLink();
 }
 
-function updateEmailLink() {
-  const sizeLabel = currentSize === 'small' ? '200g' : currentSize === 'medium' ? '500g' : '1kg';
-  const flavorName = lang.current === 'es' ? currentProduct.es.name : currentProduct.en.name;
-  const price = currentProduct.prices[currentSize];
-  const sub = encodeURIComponent('New Order - NewEarth Yerba Mate');
-  const body = lang.current === 'es'
-    ? encodeURIComponent('¡Hola! Me gustaría ordenar:\n\nSabor: ' + flavorName + '\nTamaño: ' + sizeLabel + '\nPrecio: $' + price + ' USD\n(El precio final se confirma al recibir el pago.)\n\nMi dirección: ')
-    : encodeURIComponent('Hi! I\'d like to order:\n\nFlavor: ' + flavorName + '\nSize: ' + sizeLabel + '\nPrice: $' + price + ' USD\n(Final price confirmed when payment is received.)\n\nMy address: ');
-  document.getElementById('email-btn').href = 'mailto:newearthymate@gmail.com?subject=' + sub + '&body=' + body;
+function changeQty(delta) {
+  currentQty = Math.max(1, currentQty + delta);
+  document.getElementById('modal-qty').textContent = currentQty;
+}
+
+/* ---------- CART ---------- */
+const CART_KEY = 'newearth_cart';
+const FREE_SHIP_THRESHOLD = 30;   // free shipping at/above this subtotal (USD)
+const FLAT_SHIPPING = 5;          // flat shipping under the threshold (USD) — placeholder, change freely
+let cart = loadCart();
+
+function loadCart() {
+  try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; }
+}
+function saveCart() {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  updateBadge();
+}
+function sizeLabelFor(size) { return size === 'small' ? '200g' : size === 'medium' ? '500g' : '1kg'; }
+function unitPrice(item) { return products.find(p => p.id === item.id).prices[item.size]; }
+function cartCount() { return cart.reduce((n, i) => n + i.qty, 0); }
+function cartSubtotal() { return cart.reduce((s, i) => s + unitPrice(i) * i.qty, 0); }
+function shippingFor(sub) { return sub === 0 || sub >= FREE_SHIP_THRESHOLD ? 0 : FLAT_SHIPPING; }
+
+function updateBadge() {
+  const b = document.getElementById('cart-badge');
+  const c = cartCount();
+  b.textContent = c;
+  b.classList.toggle('hidden', c === 0);
+}
+
+function addToCart() {
+  const existing = cart.find(i => i.id === currentProduct.id && i.size === currentSize);
+  if (existing) { existing.qty += currentQty; }
+  else { cart.push({ id: currentProduct.id, size: currentSize, qty: currentQty }); }
+  saveCart();
+  const msg = document.getElementById('cart-added-msg');
+  msg.style.display = 'block';
+  clearTimeout(window._addedTimer);
+  window._addedTimer = setTimeout(() => { msg.style.display = 'none'; }, 2600);
+  currentQty = 1;
+  document.getElementById('modal-qty').textContent = '1';
+}
+
+function openCart() {
+  renderCart();
+  document.getElementById('cart-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart(e) { if (e.target === document.getElementById('cart-overlay')) closeCartBtn(); }
+function closeCartBtn() { document.getElementById('cart-overlay').classList.remove('open'); document.body.style.overflow = ''; }
+
+function cartQty(idx, delta) {
+  cart[idx].qty = Math.max(1, cart[idx].qty + delta);
+  saveCart();
+  renderCart();
+}
+function removeLine(idx) {
+  cart.splice(idx, 1);
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  const l = lang.current;
+  const itemsEl = document.getElementById('cart-items');
+  const sumEl = document.getElementById('cart-summary-wrap');
+  const actEl = document.getElementById('cart-actions');
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<p class="cart-empty">' + (l === 'es' ? 'Tu carrito está vacío' : 'Your cart is empty') + '</p>';
+    sumEl.innerHTML = '';
+    actEl.innerHTML = '';
+    return;
+  }
+  itemsEl.innerHTML = cart.map((item, idx) => {
+    const p = products.find(pp => pp.id === item.id);
+    const unit = p.prices[item.size];
+    const lineTotal = unit * item.qty;
+    return '<div class="cart-line">' +
+      '<span class="cart-line-icon">' + p.icon + '</span>' +
+      '<div class="cart-line-info">' +
+        '<div class="cart-line-title">' + p[l].name + '</div>' +
+        '<div class="cart-line-sub">' + sizeLabelFor(item.size) + ' · $' + unit + ' ' + (l === 'es' ? 'c/u' : 'ea') + '</div>' +
+      '</div>' +
+      '<div class="cart-line-controls">' +
+        '<div class="cart-qty">' +
+          '<button onclick="cartQty(' + idx + ',-1)" aria-label="Decrease">−</button>' +
+          '<span>' + item.qty + '</span>' +
+          '<button onclick="cartQty(' + idx + ',1)" aria-label="Increase">+</button>' +
+        '</div>' +
+        '<span class="cart-line-price">$' + lineTotal + '</span>' +
+        '<button class="cart-remove" onclick="removeLine(' + idx + ')" aria-label="Remove">✕</button>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  const sub = cartSubtotal();
+  const ship = shippingFor(sub);
+  const total = sub + ship;
+  const shipNote = sub >= FREE_SHIP_THRESHOLD
+    ? (l === 'es' ? '✓ Envío gratis aplicado' : '✓ Free shipping applied')
+    : (l === 'es' ? 'Agregá $' + (FREE_SHIP_THRESHOLD - sub) + ' más para envío gratis'
+                  : 'Add $' + (FREE_SHIP_THRESHOLD - sub) + ' more for free shipping');
+  sumEl.innerHTML =
+    '<div class="cart-ship-note">' + shipNote + '</div>' +
+    '<div class="cart-summary">' +
+      '<div class="cart-summary-row"><span>Subtotal</span><span>$' + sub + ' USD</span></div>' +
+      '<div class="cart-summary-row"><span>' + (l === 'es' ? 'Envío' : 'Shipping') + '</span><span>' +
+        (ship === 0 ? (l === 'es' ? 'GRATIS' : 'FREE') : '$' + ship + ' USD') + '</span></div>' +
+      '<div class="cart-summary-total"><span>Total</span><span>$' + total + ' USD</span></div>' +
+    '</div>';
+  actEl.innerHTML = '<button class="checkout-btn" onclick="openCheckout()">' +
+    (l === 'es' ? 'Confirmar Pedido' : 'Checkout') + '</button>';
+}
+
+/* ---------- CHECKOUT ---------- */
+function orderSummaryText(l) {
+  const lines = cart.map(item => {
+    const p = products.find(pp => pp.id === item.id);
+    const lineTotal = p.prices[item.size] * item.qty;
+    return p[l].name + ' - ' + sizeLabelFor(item.size) + ' x ' + item.qty + ' = $' + lineTotal + ' USD';
+  });
+  const sub = cartSubtotal();
+  const ship = shippingFor(sub);
+  const total = sub + ship;
+  const shipStr = ship === 0 ? (l === 'es' ? 'GRATIS' : 'FREE') : '$' + ship + ' USD';
+  if (l === 'es') {
+    return '¡Hola! Me gustaría ordenar:\n\n' + lines.join('\n') +
+      '\n\nSubtotal: $' + sub + ' USD\nEnvío: ' + shipStr + '\nTotal: $' + total + ' USD' +
+      '\n(El precio final se confirma al recibir el pago.)\n\nMi dirección: ';
+  }
+  return 'Hi! I\'d like to order:\n\n' + lines.join('\n') +
+    '\n\nSubtotal: $' + sub + ' USD\nShipping: ' + shipStr + '\nTotal: $' + total + ' USD' +
+    '\n(Final price confirmed when payment is received.)\n\nMy address: ';
+}
+
+function buildCheckout() {
+  const l = lang.current;
+  const total = cartSubtotal() + shippingFor(cartSubtotal());
+  document.getElementById('checkout-total').textContent = '$' + total;
+  const subj = encodeURIComponent(l === 'es' ? 'Nuevo Pedido - NewEarth Yerba Mate' : 'New Order - NewEarth Yerba Mate');
+  const body = encodeURIComponent(orderSummaryText(l));
+  document.getElementById('checkout-email-btn').href =
+    'mailto:newearthymate@gmail.com?subject=' + subj + '&body=' + body;
+}
+
+function openCheckout() {
+  if (cart.length === 0) return;
+  buildCheckout();
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.getElementById('checkout-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function backToCart() {
+  document.getElementById('checkout-overlay').classList.remove('open');
+  renderCart();
+  document.getElementById('cart-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCheckout(e) { if (e.target === document.getElementById('checkout-overlay')) closeCheckoutBtn(); }
+function closeCheckoutBtn() { document.getElementById('checkout-overlay').classList.remove('open'); document.body.style.overflow = ''; }
+
+function sendInstagram() {
+  const text = orderSummaryText(lang.current);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => {});
+  }
+  window.open('https://instagram.com/newearth_yerbamate', '_blank');
+  alert(lang.current === 'es'
+    ? 'Tu resumen de pedido fue copiado. Pegalo en el DM de Instagram junto con la confirmación de tu pago.'
+    : 'Your order summary has been copied. Paste it into the Instagram DM along with your payment confirmation.');
+  return false;
 }
 
 function closeModal(e) { if (e.target===document.getElementById('modal-overlay')) { document.getElementById('modal-overlay').classList.remove('open'); document.body.style.overflow=''; } }
@@ -673,6 +968,12 @@ function setLang(l) {
   document.getElementById('btn-es').classList.toggle('active', l==='es');
   translatePage();
   renderProducts();
+  renderCart();
+  if (document.getElementById('checkout-overlay').classList.contains('open')) buildCheckout();
+  if (currentProduct && document.getElementById('modal-overlay').classList.contains('open')) {
+    document.getElementById('modal-name').textContent = currentProduct[l].name;
+    document.getElementById('modal-desc').textContent = currentProduct[l].desc;
+  }
 }
 
 function translatePage() {
@@ -683,6 +984,7 @@ function translatePage() {
 
 renderProducts();
 translatePage();
+updateBadge();
 
 document.querySelector('.hero-cta').addEventListener('click', function(e) {
   e.preventDefault();
