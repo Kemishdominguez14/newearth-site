@@ -378,6 +378,10 @@
     gap: 10px; margin-bottom: 28px; color: var(--text-dim); font-size: 0.84rem;
   }
   .about-photo-placeholder span:first-child { font-size: 2.5rem; }
+  .about-photo {
+    width: 100%; height: 220px; object-fit: cover;
+    display: block; margin-bottom: 28px;
+  }
   .about-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--cream); margin-bottom: 6px; }
   .about-subtitle { font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--kraft); margin-bottom: 22px; }
   .about-text { font-size: 0.9rem; color: var(--text-dim); line-height: 1.8; font-style: italic; }
@@ -554,13 +558,11 @@
 <div class="modal-overlay" id="about-overlay" onclick="closeAbout(event)">
   <div class="about-modal">
     <button class="modal-close" onclick="closeAboutBtn()">✕</button>
-    <div class="about-photo-placeholder">
-      <span>📷</span>
-      <span data-en="Your photo here" data-es="Tu foto aquí">Your photo here</span>
-    </div>
+    <img class="about-photo" src="images/elias-about.jpg" alt="Elias, founder of NewEarth Yerba Mate">
+
     <h2 class="about-title" data-en="About Us" data-es="Nosotros">About Us</h2>
     <p class="about-subtitle" data-en="NewEarth Yerba Mate Culture" data-es="NewEarth Cultura de Yerba Mate">NewEarth Yerba Mate Culture</p>
-    <p class="about-text" data-en="Your story goes here — who you are, why you started NewEarth, your passion for yerba mate culture. Tell your customers the heart behind the brand..." data-es="Tu historia va aquí — quiénes son, por qué comenzaron NewEarth, su pasión por la cultura de la yerba mate. Cuéntales a sus clientes el corazón detrás de la marca...">Your story goes here — who you are, why you started NewEarth, your passion for yerba mate culture. Tell your customers the heart behind the brand...</p>
+    <p class="about-text" data-en="I'm Elias. I grew up in Buenos Aires, Argentina, drinking mate — and for me it has always been about more than its properties or its health benefits.<br><br>Drinking mate is an excuse to gather. You share it with family and friends to be present with the people you love. It's also how you meet people: anywhere you go, if you see someone with a mate and you start talking, they'll offer you some — and that's the beginning of a great conversation, sometimes even a friendship.<br><br>And when you go off on your own to clear your mind, and you drink mate alone for the first time, you can look back and see how much you've grown. That's when you realize this isn't just a tea. It's a companion for life." data-es="Soy Elias. Crecí en Buenos Aires, Argentina, tomando mate — y para mí siempre fue mucho más que sus propiedades o sus beneficios.<br><br>Tomar mate es una excusa para juntarse. Lo compartís con la familia y los amigos para estar presente con la gente que querés. También es la forma de conocer gente: en cualquier lugar donde estés, si ves a alguien con un mate y empezás a hablar, te van a convidar — y ahí empieza una gran charla, a veces hasta una amistad.<br><br>Y cuando te vas solo a despejar la mente, y tomás mate solo por primera vez, podés mirar atrás y ver cuánto creciste. Ahí te das cuenta de que esto no es sólo un té. Es un compañero de vida.">I'm Elias. I grew up in Buenos Aires, Argentina, drinking mate — and for me it has always been about more than its properties or its health benefits.<br><br>Drinking mate is an excuse to gather. You share it with family and friends to be present with the people you love. It's also how you meet people: anywhere you go, if you see someone with a mate and you start talking, they'll offer you some — and that's the beginning of a great conversation, sometimes even a friendship.<br><br>And when you go off on your own to clear your mind, and you drink mate alone for the first time, you can look back and see how much you've grown. That's when you realize this isn't just a tea. It's a companion for life.</p>
   </div>
 </div>
 
